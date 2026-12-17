@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - '.github/workflows/android-debug.yml'
       - 'android/**'
       - 'android_build.py'
       - 'apk_evidence.py'
@@ -23,15 +24,24 @@ jobs:
           java-version: '17'
       - uses: android-actions/setup-android@v3
       - name: Install SDK components
-        run: sdkmanager 'platforms;android-35' 'build-tools;34.0.0' 'platform-tools'
+        shell: bash
+        run: |
+          mkdir -p ci-diagnostics
+          sdkmanager 'platforms;android-35' 'build-tools;34.0.0' 'platform-tools' 2>&1 | tee ci-diagnostics/sdk-install.log
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
           cache-disabled: true
       - name: Compile, lint and verify signature
-        run: python3 android_build.py --build
+        shell: bash
+        run: |
+          mkdir -p ci-diagnostics
+          python3 android_build.py --build 2>&1 | tee ci-diagnostics/android-build.log
       - name: Verify package and debug status; write build evidence
-        run: python3 apk_evidence.py
+        shell: bash
+        run: |
+          mkdir -p ci-diagnostics
+          python3 apk_evidence.py 2>&1 | tee ci-diagnostics/apk-evidence.log
       - uses: actions/upload-artifact@v4
         with:
           name: emi-locker-lab-debug
@@ -40,3 +50,20 @@ jobs:
             android-build-evidence.json
           if-no-files-found: error
           retention-days: 7
+      - name: Save diagnostics on failure
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-ci-diagnostics
+          path: |
+            ci-diagnostics/
+            android/app/build/reports/lint-results-debug.txt
+            android/app/build/reports/lint-results-debug.xml
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Build status summary
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          printf '## Android lab debug build\nJob status: %s\n' "${{ job.status }}" >> "$GITHUB_STEP_SUMMARY"
+          printf 'Simulation-only application. Physical device testing and OEM authorization are not verified.\n' >> "$GITHUB_STEP_SUMMARY"
