@@ -1,0 +1,30 @@
+{
+  "preflight_ready": false,
+  "checks": {
+    "jdk17": {
+      "ok": false,
+      "detail": "JDK 17 required by this reproducible lab profile; detected 21"
+    },
+    "gradle89": {
+      "ok": false,
+      "detail": "Gradle 8.9 required; detected none"
+    },
+    "sdk_environment": {
+      "ok": false,
+      "detail": "Set ANDROID_HOME to the SDK directory; use the same path in ANDROID_SDK_ROOT if set. For this CLI profile, move local.properties aside first if present."
+    },
+    "platform35": {
+      "ok": false,
+      "detail": "Install SDK platforms;android-35"
+    },
+    "build_tools": {
+      "ok": false,
+      "detail": "Install build-tools;34.0.0"
+    },
+    "platform_tools": {
+      "ok": false,
+      "detail": "Install platform-tools for later device acceptance"
+    }
+  },
+  "apk_verified": false
+}

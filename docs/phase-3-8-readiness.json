@@ -1,0 +1,103 @@
+{
+  "mode": "SIMULATION_ONLY",
+  "decision": "PRODUCTION_BLOCKED",
+  "production_ready": false,
+  "real_device_control": false,
+  "deployment_authorized": false,
+  "local_build_environment": "BLOCKED",
+  "build_checks": {
+    "jdk17": {
+      "ok": false,
+      "detail": "JDK 17 required by this reproducible lab profile; detected 21"
+    },
+    "gradle89": {
+      "ok": false,
+      "detail": "Gradle 8.9 required; detected none"
+    },
+    "sdk_environment": {
+      "ok": false,
+      "detail": "Set ANDROID_HOME to the SDK directory; use the same path in ANDROID_SDK_ROOT if set. For this CLI profile, move local.properties aside first if present."
+    },
+    "platform35": {
+      "ok": false,
+      "detail": "Install SDK platforms;android-35"
+    },
+    "build_tools": {
+      "ok": false,
+      "detail": "Install build-tools;34.0.0"
+    },
+    "platform_tools": {
+      "ok": false,
+      "detail": "Install platform-tools for later device acceptance"
+    }
+  },
+  "apk_verified": false,
+  "physical_worksheet": {
+    "mode": "SIMULATION_ONLY",
+    "evidence_type": "OPERATOR_REPORTED_NOT_INDEPENDENTLY_VERIFIED",
+    "build_reported_ready": false,
+    "device_kind": "UNKNOWN",
+    "counts": {
+      "BLOCKED": 0,
+      "FAIL": 0,
+      "NOT_RUN": 18,
+      "PASS": 0
+    },
+    "status": "INCOMPLETE",
+    "physical_test_independently_verified": false,
+    "real_device_control_verified": false,
+    "production_ready": false
+  },
+  "oem_verified_count": 0,
+  "gates": [
+    {
+      "id": "apk",
+      "requirement": "Successful Android lint, debug compilation and independent APK verification",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "physical",
+      "requirement": "Physical Android acceptance with verified build and test evidence",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "oem",
+      "requirement": "Written financing provider authorization and model-specific acceptance",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "payment",
+      "requirement": "Authorized live gateway and verified customer identity mapping",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "database",
+      "requirement": "Production PostgreSQL migration, isolation and recovery rehearsal",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "transport",
+      "requirement": "Production TLS, identity provider, MFA and secret management",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "backup",
+      "requirement": "Encrypted backups, retention and tested disaster recovery",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "dependencies",
+      "requirement": "Current Python and Android dependency vulnerability review",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "compliance",
+      "requirement": "Independent security, privacy and applicable lender compliance review",
+      "status": "NOT_VERIFIED"
+    }
+  ],
+  "required_gate_count": 9,
+  "verified_gate_count": 0,
+  "next_action": "Run debug APK build in the documented environment; obtain actual build evidence and test only on authorized lab hardware.",
+  "note": "Environment readiness is not APK verification. Local test results and worksheets do not grant production approval. No customer data or credentials accepted."
+}

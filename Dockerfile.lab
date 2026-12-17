@@ -1,0 +1,8 @@
+# Optional local test container only; no application listener or production configuration.
+FROM python:3.12-slim
+WORKDIR /lab
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt && useradd --create-home lab
+COPY --chown=lab:lab . .
+USER lab
+CMD ["python", "-m", "unittest", "discover", "-q"]

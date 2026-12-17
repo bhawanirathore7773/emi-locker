@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.sqlite3
+*.jar
+android/.gradle/
+android/local.properties
+android/**/build/
+android/.idea/
+
+support-lab.sqlite3*
+
+android-build-evidence.json
+*.apk
+device-results.json

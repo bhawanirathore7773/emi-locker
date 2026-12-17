@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "mode": "SIMULATION_ONLY",
+  "device_kind": "UNKNOWN",
+  "android_api": null,
+  "apk_sha256": null,
+  "build": {
+    "lint": "NOT_RUN",
+    "debug_assembly": "NOT_RUN",
+    "apk_signature": "NOT_RUN"
+  },
+  "checks": {
+    "launch": "NOT_RUN",
+    "camera_denial": "NOT_RUN",
+    "camera_scan": "NOT_RUN",
+    "invalid_qr": "NOT_RUN",
+    "consent": "NOT_RUN",
+    "signed_enroll": "NOT_RUN",
+    "replay": "NOT_RUN",
+    "profile_opt_out": "NOT_RUN",
+    "simulated_status": "NOT_RUN",
+    "disconnect_network": "NOT_RUN",
+    "reconnect_network": "NOT_RUN",
+    "renew": "NOT_RUN",
+    "rotate": "NOT_RUN",
+    "restart": "NOT_RUN",
+    "release": "NOT_RUN",
+    "voluntary_disconnect": "NOT_RUN",
+    "uninstall": "NOT_RUN",
+    "cleanup": "NOT_RUN"
+  }
+}
