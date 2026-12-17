@@ -32,7 +32,39 @@ jobs:
       - name: Install SDK components
         shell: bash
         run: |
-          sdkmanager 'platforms;android-35' 'build-tools;34.0.0' 'platform-tools' 2>&1 | tee ci-diagnostics/sdk-install.log
+          {
+            sdk="$ANDROID_HOME"
+            missing=()
+            test -f "$sdk/platforms/android-35/android.jar" || missing+=('platforms;android-35')
+            if ! test -x "$sdk/build-tools/34.0.0/apksigner" || ! test -x "$sdk/build-tools/34.0.0/aapt2"; then
+              missing+=('build-tools;34.0.0')
+            fi
+            test -x "$sdk/platform-tools/adb" || missing+=('platform-tools')
+            if (( ${#missing[@]} == 0 )); then
+              echo "All required Android SDK components already installed."
+            else
+              manager=""
+              shopt -s nullglob
+              for candidate in "$sdk/cmdline-tools/latest/bin/sdkmanager" "$sdk"/cmdline-tools/*/bin/sdkmanager "$sdk/tools/bin/sdkmanager"; do
+                if test -x "$candidate"; then
+                  manager="$candidate"
+                  break
+                fi
+              done
+              if [[ -z "$manager" ]]; then
+                echo "::error::Missing SDK packages and no executable sdkmanager under ANDROID_HOME."
+                printf 'Missing package: %s\n' "${missing[@]}"
+                exit 127
+              fi
+              echo "Using SDK manager: $manager"
+              "$manager" --sdk_root="$sdk" "${missing[@]}"
+            fi
+            test -f "$sdk/platforms/android-35/android.jar"
+            test -x "$sdk/build-tools/34.0.0/apksigner"
+            test -x "$sdk/build-tools/34.0.0/aapt2"
+            test -x "$sdk/platform-tools/adb"
+            echo "Required Android SDK components verified."
+          } 2>&1 | tee ci-diagnostics/sdk-install.log
       - name: Install checksum-verified Gradle 8.9
         shell: bash
         run: |
