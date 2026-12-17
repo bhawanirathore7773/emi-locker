@@ -1,0 +1,19 @@
+name: Runner Health Check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/runner-health.yml'
+permissions: {}
+jobs:
+  runner-health:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify runner can execute a shell
+        shell: bash
+        run: |
+          echo "Hosted runner shell executed successfully"
+          uname -s
+          printf 'Runner shell check passed\n' >> "$GITHUB_STEP_SUMMARY"
